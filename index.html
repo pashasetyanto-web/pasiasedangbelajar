@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8e8">
+  <meta name="description" content="Media pembelajaran interaktif tentang jenis-jenis potongan sayuran untuk siswa SMK bidang keahlian kuliner.">
+  <title>VeggieLab — Mengenal Potongan Sayuran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #293d32;
+      --green: #527b51;
+      --green-dark: #365b3b;
+      --mint: #e5f1d9;
+      --cream: #fff8e8;
+      --paper: #fffdf7;
+      --yellow: #ffdc78;
+      --coral: #ff8b75;
+      --orange: #f3a34d;
+      --lavender: #e9e2fa;
+      --muted: #65766a;
+      --shadow: 5px 6px 0 rgba(41, 61, 50, .16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      background-color: var(--cream);
+      background-image: radial-gradient(#e6d8b8 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .topbar { padding: 17px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .logo { font: 800 1.55rem "Baloo 2", sans-serif; text-decoration: none; letter-spacing: -.5px; }
+    .logo span { color: #e8795d; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; font-weight: 900; font-size: .95rem; }
+    .nav-links a:hover { color: #df7659; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center;
+      gap: 35px; padding: 50px 0 44px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 7px 14px; border: 2px solid var(--ink);
+      border-radius: 999px; background: var(--yellow); font-size: .78rem;
+      font-weight: 1000; letter-spacing: .7px; box-shadow: 3px 3px 0 var(--ink);
+    }
+    h1, h2, h3, .logo { font-family: "Baloo 2", sans-serif; }
+    h1 { font-size: clamp(3rem, 6vw, 5.2rem); line-height: .96; margin: 19px 0 15px; letter-spacing: -1.8px; }
+    h1 .accent { color: #e8795d; }
+    .hero-copy { max-width: 600px; font-size: 1.08rem; line-height: 1.75; color: #52665a; }
+    .primary-btn {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 12px;
+      padding: 13px 21px; background: var(--green); color: white;
+      border: 2px solid var(--ink); border-radius: 15px; box-shadow: 4px 4px 0 var(--ink);
+      text-decoration: none; font-weight: 1000; cursor: pointer; transition: .18s;
+    }
+    .primary-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .hero-art { display: grid; place-items: center; min-height: 310px; position: relative; }
+    .mascot-card {
+      width: min(340px, 100%); padding: 27px 22px; text-align: center;
+      border: 3px solid var(--ink); border-radius: 42% 48% 39% 46%;
+      background: #fff0b9; box-shadow: 8px 8px 0 var(--ink); transform: rotate(2deg);
+    }
+    .mascot { font-size: 5.3rem; line-height: 1.35; filter: drop-shadow(2px 3px 0 white); }
+    .mascot-card strong { font: 800 1.7rem "Baloo 2", sans-serif; }
+    .mascot-card p { margin: 5px 0 0; color: #5b6d5f; }
+    .floating-note {
+      position: absolute; right: 0; top: 15px; padding: 10px 14px; background: white;
+      border: 2px solid var(--ink); border-radius: 15px; font-weight: 900; transform: rotate(7deg);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    section { scroll-margin-top: 20px; }
+    .section { padding: 38px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 15px; }
+    h2 { margin: 7px 0 0; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.05; }
+    .subtext { color: var(--muted); line-height: 1.65; margin: 8px 0 0; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 18px; }
+    .search {
+      flex: 1 1 220px; min-width: 0; padding: 12px 15px; border: 2px solid var(--ink);
+      border-radius: 14px; outline: none; background: white;
+    }
+    .search:focus { box-shadow: 0 0 0 3px rgba(82,123,81,.2); }
+    .filter {
+      border: 2px solid var(--ink); border-radius: 999px; background: white;
+      padding: 10px 14px; font-weight: 900; cursor: pointer;
+    }
+    .filter.active { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .lesson-card {
+      border: 2px solid var(--ink); border-radius: 22px; padding: 16px;
+      background: var(--paper); box-shadow: var(--shadow); cursor: pointer;
+      transition: transform .18s, box-shadow .18s; text-align: left;
+    }
+    .lesson-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 5px 10px 0 rgba(41,61,50,.15); }
+    .lesson-art {
+      display: grid; place-items: center; height: 116px; border-radius: 16px;
+      background: var(--mint); font-size: 3.7rem; margin-bottom: 13px;
+    }
+    .lesson-card:nth-child(3n + 2) .lesson-art { background: #ffe5dc; }
+    .lesson-card:nth-child(3n) .lesson-art { background: #fff0c6; }
+    .category {
+      display: inline-block; background: #edf1e7; padding: 4px 9px;
+      border-radius: 8px; font-size: .75rem; font-weight: 1000;
+    }
+    .lesson-card h3 { margin: 7px 0 3px; font-size: 1.45rem; }
+    .lesson-card p { color: #617166; line-height: 1.55; margin: 7px 0 0; font-size: .94rem; }
+    .detail-panel {
+      display: none; margin-top: 23px; padding: 22px; background: white;
+      border: 3px dashed var(--green); border-radius: 23px; box-shadow: 3px 4px 0 rgba(41,61,50,.1);
+    }
+    .detail-panel.visible { display: block; }
+    .detail-panel h3 { font-size: 1.9rem; margin: 8px 0; }
+    .detail-panel p { line-height: 1.7; }
+    .detail-close { float: right; border: 0; border-radius: 50%; width: 34px; height: 34px; background: #f3eee2; cursor: pointer; font-weight: 900; }
+    .detail-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .fact { background: #f2f6ed; border-radius: 13px; padding: 12px 14px; }
+    .fact strong { display: block; margin-bottom: 4px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 19px; }
+    .benefit {
+      border: 2px solid var(--ink); border-radius: 19px; padding: 18px;
+      background: #e8f1df; box-shadow: 3px 4px 0 rgba(41,61,50,.12);
+    }
+    .benefit:nth-child(2) { background: #ffe7de; }
+    .benefit:nth-child(3) { background: #fff0c6; }
+    .benefit .emoji { font-size: 2rem; }
+    .benefit h3 { margin: 5px 0; font-size: 1.3rem; }
+    .benefit p { margin: 0; line-height: 1.6; color: #586b5d; }
+    .safety-note {
+      margin-top: 17px; padding: 14px 17px; border-left: 5px solid var(--orange);
+      border-radius: 10px; background: #fff3d7; line-height: 1.6;
+    }
+    .quiz-box {
+      margin: 28px 0 40px; padding: 25px; border: 3px solid var(--ink);
+      border-radius: 25px; background: var(--lavender); box-shadow: 6px 6px 0 var(--ink);
+    }
+    .quiz-box h2 { margin: 8px 0; }
+    .quiz-question { font-weight: 900; font-size: 1.1rem; margin: 17px 0 12px; }
+    .answer-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .answer {
+      padding: 12px 14px; border: 2px solid var(--ink); border-radius: 13px;
+      background: white; text-align: left; cursor: pointer; font-weight: 800;
+    }
+    .answer:hover:not(:disabled) { background: var(--yellow); }
+    .answer:disabled { cursor: default; opacity: .85; }
+    .answer.correct { background: #d9f0d4; border-color: #3f7d43; }
+    .answer.wrong { background: #ffe0d9; border-color: #c65b4c; }
+    .quiz-feedback { min-height: 28px; margin: 13px 0 0; font-weight: 1000; }
+    .quiz-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .score { font-weight: 1000; color: var(--green-dark); }
+    footer { text-align: center; padding: 30px 0 45px; color: #65766a; }
+    .empty { grid-column: 1 / -1; padding: 25px; text-align: center; background: white; border-radius: 16px; }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .hero-art { min-height: 260px; }
+      .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .8rem; }
+      .lesson-grid, .answer-list, .detail-facts { grid-template-columns: 1fr; }
+      .mascot { font-size: 4.5rem; }
+      h1 { font-size: 3.25rem; }
+      .floating-note { right: -4px; top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="#">🥕 Veggie<span>Lab</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#materi">Materi</a>
+        <a href="#manfaat">Manfaat</a>
+        <a href="#kuis">Kuis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">MEDIA BELAJAR TATA BOGA</span>
+        <h1>Yuk, kenali<br>potongan <span class="accent">sayuran!</span></h1>
+        <p class="hero-copy">Belajar teknik potongan sayuran jadi lebih mudah dan menyenangkan. Kenali nama, bentuk, ukuran acuan, serta contoh penggunaannya dalam dunia kuliner.</p>
+        <a class="primary-btn" href="#materi">Mulai belajar <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi sayuran kartun">
+        <div class="floating-note">Belajar sambil bermain! ✨</div>
+        <div class="mascot-card">
+          <div class="mascot">🥕 🥦 🍅</div>
+          <strong>Halo, calon chef!</strong>
+          <p>Ayo jadi jago mengenali potongan sayur!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="materi">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PETA MATERI</span>
+          <h2>Kenali jenis potongannya</h2>
+          <p class="subtext">Pilih salah satu kartu untuk membuka penjelasan materi.</p>
+        </div>
+      </div>
+      <div class="toolbar" role="group" aria-label="Pencarian dan filter materi">
+        <input class="search" id="searchInput" type="search" placeholder="🔎 Cari nama potongan..." aria-label="Cari materi">
+        <button class="filter active" data-filter="Semua">Semua</button>
+        <button class="filter" data-filter="Batang">Batang</button>
+        <button class="filter" data-filter="Dadu">Dadu</button>
+        <button class="filter" data-filter="Irisan">Irisan</button>
+        <button class="filter" data-filter="Daun">Daun</button>
+      </div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+      <article class="detail-panel" id="detailPanel" aria-live="polite">
+        <button class="detail-close" id="closeDetail" aria-label="Tutup materi">×</button>
+        <div id="detailContent"></div>
+      </article>
+    </section>
+
+    <section class="section" id="manfaat">
+      <span class="eyebrow">KENAPA PERLU BELAJAR?</span>
+      <h2>Potongan rapi, hasil lebih menarik</h2>
+      <p class="subtext">Teknik potongan bukan hanya soal bentuk. Ketepatan potongan juga mendukung proses pengolahan dan penyajian makanan.</p>
+      <div class="benefit-grid">
+        <article class="benefit"><div class="emoji">🍳</div><h3>Matang lebih merata</h3><p>Ukuran potongan yang seragam membantu bahan menerima panas secara lebih konsisten.</p></article>
+        <article class="benefit"><div class="emoji">🎨</div><h3>Tampilan menarik</h3><p>Bentuk dan ukuran yang rapi membuat penyajian makanan terlihat lebih teratur.</p></article>
+        <article class="benefit"><div class="emoji">⏱️</div><h3>Kerja lebih efisien</h3><p>Memilih teknik yang sesuai membantu persiapan bahan di dapur menjadi lebih terorganisasi.</p></article>
+      </div>
+      <div class="safety-note"><strong>🧑‍🍳 Ingat keselamatan kerja!</strong> Praktik menggunakan pisau harus mengikuti arahan guru atau instruktur, menggunakan peralatan yang sesuai, dan dilakukan dengan prosedur keselamatan dapur.</div>
+      <p class="subtext"><strong>Catatan ukuran:</strong> ukuran yang dicantumkan pada materi merupakan acuan pembelajaran umum. Ukuran dapat bervariasi sesuai standar sekolah, resep, dan kebutuhan hidangan.</p>
+    </section>
+
+    <section class="quiz-box" id="kuis">
+      <span class="eyebrow">UJI PEMAHAMAN</span>
+      <h2>Mini Quiz VeggieLab 🧠</h2>
+      <p class="subtext">Pilih jawaban yang paling tepat. Selesaikan semua soal untuk melihat hasil belajarmu.</p>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="answer-list" id="answerList"></div>
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      <div class="quiz-controls">
+        <span class="score" id="quizProgress">Soal 1 dari 5</span>
+        <button class="primary-btn" id="nextQuestion" type="button" disabled>Berikutnya →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <strong>VeggieLab</strong> — Media pembelajaran jenis-jenis potongan sayuran untuk siswa SMK bidang keahlian kuliner.<br>
+    <span>Belajar, berlatih, dan terus berkembang! 🌱</span>
+  </footer>
+
+  <script>
+    const lessons = [
+      {
+        name: "Julienne", category: "Batang", emoji: "🥕", shape: "Batang korek api tipis",
+        size: "Sekitar 3 × 3 mm dengan panjang 4–5 cm.",
+        description: "Julienne adalah teknik memotong sayuran menjadi bentuk batang panjang dan tipis, menyerupai batang korek api. Bentuk ini dapat diterapkan pada wortel, kentang, atau paprika.",
+        use: "Dapat digunakan untuk salad, tumisan, sup, dan garnish.",
+        tip: "Usahakan panjang dan ketebalan potongan relatif seragam."
+      },
+      {
+        name: "Batonnet", category: "Batang", emoji: "🥔", shape: "Batang tebal",
+        size: "Sekitar 6 × 6 mm dengan panjang 5–6 cm.",
+        description: "Batonnet merupakan potongan berbentuk batang yang lebih tebal daripada julienne. Potongan ini juga dapat menjadi tahap awal untuk membuat potongan dadu.",
+        use: "Sering digunakan untuk kentang goreng dan persiapan potongan dadu.",
+        tip: "Perhatikan keseragaman sisi agar hasil pengolahan lebih konsisten."
+      },
+      {
+        name: "Brunoise", category: "Dadu", emoji: "🟧", shape: "Dadu sangat kecil",
+        size: "Sekitar 3 × 3 × 3 mm.",
+        description: "Brunoise adalah potongan berbentuk kubus kecil dan seragam. Umumnya dibuat dari sayuran yang telah dipotong menjadi julienne, kemudian dipotong melintang.",
+        use: "Dapat digunakan untuk isian, saus, sup, dan garnish.",
+        tip: "Susun batang sayuran dengan rapi sebelum memotongnya menjadi kubus kecil."
+      },
+      {
+        name: "Macédoine", category: "Dadu", emoji: "🟨", shape: "Dadu kecil hingga sedang",
+        size: "Sekitar 5–6 mm pada setiap sisi.",
+        description: "Macédoine merupakan potongan sayuran berbentuk dadu dengan ukuran lebih besar daripada brunoise.",
+        use: "Dapat digunakan untuk salad sayuran, sup, dan campuran hidangan.",
+        tip: "Buat ukuran dadu relatif sama agar tampilan hidangan lebih rapi."
+      },
+      {
+        name: "Paysanne", category: "Irisan", emoji: "🥕", shape: "Irisan tipis geometris",
+        size: "Ketebalan tipis, umumnya sekitar 1–2 mm; bentuk mengikuti sayuran.",
+        description: "Paysanne adalah potongan tipis yang mengikuti bentuk dasar sayuran. Bentuknya dapat berupa persegi, segitiga, lingkaran, atau bentuk sederhana lainnya.",
+        use: "Sering digunakan untuk sup dan hidangan berkuah.",
+        tip: "Sesuaikan bentuk potongan dengan bentuk alami bahan yang digunakan."
+      },
+      {
+        name: "Chiffonade", category: "Daun", emoji: "🥬", shape: "Pita atau helaian tipis",
+        size: "Lebar helaian disesuaikan dengan kebutuhan hidangan.",
+        description: "Chiffonade merupakan teknik memotong sayuran berdaun menjadi helaian tipis. Daun ditumpuk, digulung, lalu diiris melintang.",
+        use: "Cocok untuk garnish, salad, dan pelengkap hidangan.",
+        tip: "Gunakan daun yang bersih dan kering agar lebih mudah ditangani."
+      },
+      {
+        name: "Rondelle", category: "Irisan", emoji: "🥒", shape: "Irisan bulat atau oval",
+        size: "Ketebalan menyesuaikan resep dan jenis sayuran.",
+        description: "Rondelle adalah potongan melintang berbentuk bulat atau oval. Teknik ini umum diterapkan pada sayuran berbentuk silinder seperti mentimun dan wortel.",
+        use: "Dapat digunakan untuk sup, tumisan, acar, dan garnish.",
+        tip: "Jaga ketebalan irisan agar relatif seragam."
+      },
+      {
+        name: "Mirepoix", category: "Irisan", emoji: "🧅", shape: "Potongan kasar",
+        size: "Ukuran relatif besar dan kasar; tidak harus berbentuk geometris seragam.",
+        description: "Mirepoix merupakan campuran potongan kasar sayuran aromatik. Komposisi yang umum dikenal terdiri dari bawang bombai, wortel, dan seledri. Mirepoix adalah campuran bahan, bukan satu bentuk potongan geometris khusus.",
+        use: "Digunakan sebagai dasar aroma untuk kaldu, sup, dan saus.",
+        tip: "Potongan dapat disesuaikan dengan lama pemasakan dan kebutuhan resep."
+      },
+      {
+        name: "Oblique", category: "Irisan", emoji: "🥕", shape: "Potongan serong",
+        size: "Ukuran disesuaikan dengan bahan dan kebutuhan resep.",
+        description: "Oblique cut menghasilkan potongan dengan bidang miring. Sayuran diputar di antara irisan sehingga sisi potongan tampak serong.",
+        use: "Memberi variasi bentuk dan tampilan pada hidangan sayuran.",
+        tip: "Perhatikan konsistensi ukuran dan bentuk setiap potongan."
+      }
+    ];
+
+    const grid = document.getElementById("lessonGrid");
+    const searchInput = document.getElementById("searchInput");
+    const detailPanel = document.getElementById("detailPanel");
+    const detailContent = document.getElementById("detailContent");
+    let activeFilter = "Semua";
+
+    function renderLessons() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = lessons.filter(item => {
+        const matchesFilter = activeFilter === "Semua" || item.category === activeFilter;
+        const matchesQuery = (item.name + " " + item.description + " " + item.category).toLowerCase().includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">Materi belum ditemukan. Coba kata kunci lain, ya! 🌱</div>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "lesson-card";
+        card.innerHTML = `
+          <div class="lesson-art" aria-hidden="true">${item.emoji}</div>
+          <span class="category">${item.category}</span>
+          <h3>${item.name}</h3>
+          <strong>${item.shape}</strong>
+          <p>${item.description}</p>
+        `;
+        card.addEventListener("click", () => showDetail(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function showDetail(item) {
+      detailContent.innerHTML = `
+        <span class="category">${item.category}</span>
+        <h3>${item.emoji} ${item.name}</h3>
+        <p>${item.description}</p>
+        <div class="detail-facts">
+          <div class="fact"><strong>📐 Bentuk dan ukuran acuan</strong>${item.shape}. ${item.size}</div>
+          <div class="fact"><strong>🍽️ Contoh penggunaan</strong>${item.use}</div>
+        </div>
+        <p><strong>💡 Tips belajar:</strong> ${item.tip}</p>
+      `;
+      detailPanel.classList.add("visible");
+      detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".filter.active").classList.remove("active");
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderLessons();
+      });
+    });
+    searchInput.addEventListener("input", renderLessons);
+    document.getElementById("closeDetail").addEventListener("click", () => detailPanel.classList.remove("visible"));
+    renderLessons();
+
+    const quizItems = [
+      {
+        question: "Potongan berbentuk batang panjang dan tipis seperti korek api disebut...",
+        answers: ["Batonnet", "Julienne", "Rondelle", "Mirepoix"], correct: 1,
+        explanation: "Benar! Julienne menghasilkan potongan batang yang panjang dan tipis."
+      },
+      {
+        question: "Teknik potongan berbentuk dadu yang sangat kecil disebut...",
+        answers: ["Brunoise", "Paysanne", "Chiffonade", "Oblique"], correct: 0,
+        explanation: "Tepat! Brunoise merupakan potongan berbentuk kubus kecil."
+      },
+      {
+        question: "Teknik mengiris sayuran berdaun menjadi helaian tipis disebut...",
+        answers: ["Macédoine", "Rondelle", "Chiffonade", "Batonnet"], correct: 2,
+        explanation: "Betul! Chiffonade digunakan untuk menghasilkan helaian tipis dari sayuran berdaun."
+      },
+      {
+        question: "Potongan melintang berbentuk bulat atau oval disebut...",
+        answers: ["Julienne", "Rondelle", "Brunoise", "Mirepoix"], correct: 1,
+        explanation: "Benar! Rondelle merupakan irisan bulat atau oval."
+      },
+      {
+        question: "Campuran aromatik yang umum terdiri dari bawang bombai, wortel, dan seledri disebut...",
+        answers: ["Paysanne", "Oblique", "Mirepoix", "Macédoine"], correct: 2,
+        explanation: "Tepat! Mirepoix adalah campuran sayuran aromatik untuk dasar kaldu, sup, dan saus."
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let answered = false;
+    const questionEl = document.getElementById("quizQuestion");
+    const answersEl = document.getElementById("answerList");
+    const feedbackEl = document.getElementById("quizFeedback");
+    const progressEl = document.getElementById("quizProgress");
+    const nextButton = document.getElementById("nextQuestion");
+
+    function loadQuestion() {
+      answered = false;
+      const item = quizItems[quizIndex];
+      questionEl.textContent = `${quizIndex + 1}. ${item.question}`;
+      answersEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      progressEl.textContent = `Soal ${quizIndex + 1} dari ${quizItems.length} · Skor ${quizScore}`;
+      nextButton.disabled = true;
+      nextButton.textContent = quizIndex === quizItems.length - 1 ? "Lihat hasil" : "Berikutnya →";
+
+      item.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+        button.addEventListener("click", () => chooseAnswer(index));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+      const item = quizItems[quizIndex];
+      const buttons = [...answersEl.querySelectorAll("button")];
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correct) button.classList.add("correct");
+        if (index === selectedIndex && index !== item.correct) button.classList.add("wrong");
+      });
+      if (selectedIndex === item.correct) {
+        quizScore++;
+        feedbackEl.textContent = `🎉 Jawaban tepat! ${item.explanation}`;
+      } else {
+        feedbackEl.textContent = `Belum tepat. ${item.explanation}`;
+      }
+      progressEl.textContent = `Soal ${quizIndex + 1} dari ${quizItems.length} · Skor ${quizScore}`;
+      nextButton.disabled = false;
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      if (quizIndex < quizItems.length - 1) {
+        quizIndex++;
+        loadQuestion();
+      } else {
+        questionEl.textContent = `Kuis selesai! Skor kamu ${quizScore} dari ${quizItems.length}.`;
+        answersEl.innerHTML = "";
+        feedbackEl.textContent = quizScore === quizItems.length
+          ? "Luar biasa! Kamu sudah memahami materi dengan sangat baik. 🌟"
+          : "Terus belajar dan coba ulangi kuis untuk meningkatkan pemahamanmu. Semangat! 🌱";
+        progressEl.textContent = "Selesai";
+        nextButton.textContent = "Ulangi kuis ↻";
+        nextButton.disabled = false;
+        nextButton.onclick = () => {
+          quizIndex = 0;
+          quizScore = 0;
+          nextButton.onclick = null;
+          loadQuestion();
+        };
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
