@@ -108,6 +108,23 @@
     }
     .lesson-card:nth-child(3n + 2) .lesson-art { background: #ffe5dc; }
     .lesson-card:nth-child(3n) .lesson-art { background: #fff0c6; }
+
+    .cut-illustration {
+      display: grid; place-items: center; min-height: 132px; padding: 8px;
+      border: 1px dashed rgba(41,61,50,.22); border-radius: 16px;
+      background: linear-gradient(135deg, #f3f7e9, #fff9e9);
+      margin-bottom: 12px;
+    }
+    .cut-illustration svg { width: 100%; max-width: 220px; height: 112px; overflow: visible; }
+    .cut-illustration.large { max-width: 360px; min-height: 170px; margin: 14px 0; }
+    .cut-illustration.large svg { height: 150px; max-width: 320px; }
+    .video-learning {
+      margin: 28px 0 36px; padding: 23px; border: 2px solid var(--ink);
+      border-radius: 22px; background: #e7f0df; box-shadow: var(--shadow);
+    }
+    .video-learning h2 { margin: 8px 0; }
+    .teacher-note { margin-top: 13px; padding: 13px 15px; border-radius: 12px; background: #fff3d7; line-height: 1.65; }
+
     .category {
       display: inline-block; background: #edf1e7; padding: 4px 9px;
       border-radius: 8px; font-size: .75rem; font-weight: 1000;
@@ -241,6 +258,14 @@
       <p class="subtext"><strong>Catatan ukuran:</strong> ukuran yang dicantumkan pada materi merupakan acuan pembelajaran umum. Ukuran dapat bervariasi sesuai standar sekolah, resep, dan kebutuhan hidangan.</p>
     </section>
 
+
+    <section class="video-learning" id="video-belajar">
+      <span class="eyebrow">PENDAMPING PEMBELAJARAN</span>
+      <h2>Ruang Video Pembelajaran 🎬</h2>
+      <p class="subtext">Bagian ini dapat diisi guru dengan video pengenalan bentuk dan nama potongan sayuran yang sudah ditinjau kesesuaiannya untuk kegiatan belajar di kelas.</p>
+      <div class="teacher-note"><strong>Catatan untuk guru:</strong> pilih video yang berfokus pada pengenalan bentuk hasil potongan, istilah kuliner, dan contoh penyajian. Jika video memuat demonstrasi penggunaan pisau, putar hanya dalam pembelajaran yang didampingi guru dan sesuai prosedur keselamatan sekolah.</div>
+    </section>
+
     <section class="quiz-box" id="kuis">
       <span class="eyebrow">UJI PEMAHAMAN</span>
       <h2>Mini Quiz VeggieLab 🧠</h2>
@@ -261,6 +286,20 @@
   </footer>
 
   <script>
+
+    // Ilustrasi SVG berikut menggambarkan bentuk hasil potongan, bukan langkah penggunaan alat.
+    const cutIllustrations = {
+      Julienne: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi batang sayuran tipis"><g fill="#f28b42" stroke="#a9512b" stroke-width="2" stroke-linejoin="round"><rect x="28" y="25" width="145" height="9" rx="4" transform="rotate(-8 28 25)"/><rect x="34" y="43" width="145" height="9" rx="4" transform="rotate(-5 34 43)"/><rect x="25" y="61" width="145" height="9" rx="4" transform="rotate(-9 25 61)"/><rect x="43" y="78" width="132" height="9" rx="4" transform="rotate(-6 43 78)"/></g></svg>',
+      Batonnet: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi batang sayuran tebal"><g fill="#efb94e" stroke="#a66c2a" stroke-width="2"><rect x="28" y="22" width="145" height="19" rx="5" transform="rotate(-7 28 22)"/><rect x="36" y="49" width="145" height="19" rx="5" transform="rotate(-4 36 49)"/><rect x="25" y="76" width="145" height="19" rx="5" transform="rotate(-8 25 76)"/></g></svg>',
+      Brunoise: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi dadu sayuran kecil"><g fill="#f28b42" stroke="#a9512b" stroke-width="1.5"><rect x="42" y="22" width="20" height="20" rx="3"/><rect x="70" y="18" width="20" height="20" rx="3"/><rect x="98" y="24" width="20" height="20" rx="3"/><rect x="126" y="17" width="20" height="20" rx="3"/><rect x="55" y="52" width="20" height="20" rx="3"/><rect x="84" y="49" width="20" height="20" rx="3"/><rect x="113" y="54" width="20" height="20" rx="3"/><rect x="142" y="48" width="20" height="20" rx="3"/><rect x="75" y="80" width="20" height="20" rx="3"/><rect x="104" y="79" width="20" height="20" rx="3"/></g></svg>',
+      'Macédoine': '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi dadu sayuran sedang"><g fill="#f3c85c" stroke="#a66c2a" stroke-width="2"><rect x="40" y="24" width="30" height="30" rx="4"/><rect x="82" y="19" width="30" height="30" rx="4"/><rect x="125" y="26" width="30" height="30" rx="4"/><rect x="61" y="67" width="30" height="30" rx="4"/><rect x="105" y="66" width="30" height="30" rx="4"/><rect x="148" y="68" width="30" height="30" rx="4"/></g></svg>',
+      Paysanne: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi irisan geometris tipis"><g fill="#f3b65a" stroke="#a66c2a" stroke-width="2"><path d="M38 27h42v27H38z"/><path d="M102 22l30 15-15 29-30-15z"/><circle cx="165" cy="43" r="19"/><path d="M45 75h34v24H45z"/><path d="M112 76l25 12-13 20-25-12z"/><circle cx="171" cy="88" r="14"/></g></svg>',
+      Chiffonade: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi helaian daun tipis"><g fill="none" stroke="#4f965a" stroke-width="8" stroke-linecap="round"><path d="M40 28q45 15 120 0"/><path d="M35 45q55 18 145 0"/><path d="M42 62q48 18 132 0"/><path d="M48 79q45 16 120 0"/></g><g fill="#7ab86c"><ellipse cx="42" cy="28" rx="9" ry="5" transform="rotate(25 42 28)"/><ellipse cx="164" cy="45" rx="9" ry="5" transform="rotate(-20 164 45)"/></g></svg>',
+      Rondelle: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi irisan bulat sayuran"><g fill="#83bd65" stroke="#477a3f" stroke-width="3"><ellipse cx="55" cy="55" rx="27" ry="32"/><ellipse cx="110" cy="55" rx="27" ry="32"/><ellipse cx="165" cy="55" rx="27" ry="32"/></g><g fill="#e8f1c9"><ellipse cx="55" cy="55" rx="15" ry="20"/><ellipse cx="110" cy="55" rx="15" ry="20"/><ellipse cx="165" cy="55" rx="15" ry="20"/></g></svg>',
+      Mirepoix: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi campuran potongan sayuran kasar"><g stroke-width="2"><path d="M36 29l27-8 17 25-19 22-28-13z" fill="#f2a64d" stroke="#a66c2a"/><path d="M95 21l32 8-5 31-30 5-13-22z" fill="#e8bd58" stroke="#a66c2a"/><path d="M150 25l29 2 8 30-24 17-22-23z" fill="#83b86b" stroke="#477a3f"/><path d="M52 73l29-4 14 25-25 11-23-12z" fill="#e6bd57" stroke="#a66c2a"/><path d="M116 70l28-6 15 26-23 15-25-13z" fill="#83b86b" stroke="#477a3f"/></g></svg>',
+      Oblique: '<svg viewBox="0 0 220 112" role="img" aria-label="Ilustrasi potongan serong"><g fill="#f2a34c" stroke="#a65c2b" stroke-width="2"><path d="M25 58l23-30 35 8-23 31z"/><path d="M83 65l24-31 35 8-24 31z"/><path d="M141 70l23-31 35 8-23 31z"/></g></svg>'
+    };
+
     const lessons = [
       {
         name: "Julienne", category: "Batang", emoji: "🥕", shape: "Batang korek api tipis",
@@ -352,7 +391,7 @@
         card.type = "button";
         card.className = "lesson-card";
         card.innerHTML = `
-          <div class="lesson-art" aria-hidden="true">${item.emoji}</div>
+          <div class="cut-illustration" aria-hidden="true">${cutIllustrations[item.name] || item.emoji}</div>
           <span class="category">${item.category}</span>
           <h3>${item.name}</h3>
           <strong>${item.shape}</strong>
@@ -366,7 +405,7 @@
     function showDetail(item) {
       detailContent.innerHTML = `
         <span class="category">${item.category}</span>
-        <h3>${item.emoji} ${item.name}</h3>
+        <h3>${item.emoji} ${item.name}</h3><div class="cut-illustration large">${cutIllustrations[item.name] || ""}</div>
         <p>${item.description}</p>
         <div class="detail-facts">
           <div class="fact"><strong>📐 Bentuk dan ukuran acuan</strong>${item.shape}. ${item.size}</div>
